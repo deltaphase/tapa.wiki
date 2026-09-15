@@ -45,6 +45,47 @@ TAPA environment check
   --  drvot   /Users/kevinhsu/Dr.VOT does not exist  
                fix: python -m tapa.drvot setup /Users/kevinhsu/Dr.VOT  
   note: praat, drvot unavailable — the affected stage will fall back to a cruder method or fail.  
-  
+
+------ end of 2026.09.14
+
+2026.09.15  
+
+testing tapa (test_audio.py):
+
+`from tapa import TAPAPipeline, TAPAConfig
+
+cfg = TAPAConfig(
+    strict=True,
+)
+
+pipeline = TAPAPipeline(config=cfg)
+
+results = pipeline.run("test_audio.wav")
+
+print(results)`
+
+got errors:
+
+....
+ import torchaudio
+ModuleNotFoundError: No module named 'torchaudio'
+(tapa) ∆ϕ ~ python -c "import torch; print(torch.__version__)"
+OMP: Error #15: Initializing libomp.dylib, but found libomp.dylib already initialized.
+OMP: Hint This means that multiple copies of the OpenMP runtime have been linked into the program. That is dangerous, since it can degrade performance or cause incorrect results. The best thing to do is to ensure that only a single OpenMP runtime is linked into the process, e.g. by avoiding static linking of the OpenMP runtime in any library. As an unsafe, unsupported, undocumented workaround you can set the environment variable KMP_DUPLICATE_LIB_OK=TRUE to allow the program to continue to execute, but that may cause crashes or silently produce incorrect results. For more information, please see http://openmp.llvm.org/
+Abort trap: 6
+
+to fix this problem:
+# Backup first
+conda env export > tapa_before_pytorch_fix.yml
+pip freeze > tapa_before_pytorch_fix.txt
+
+# Remove pip PyTorch
+pip uninstall torch
+
+# Replace it with the conda-forge stack
+conda install -c conda-forge pytorch=2.11 torchaudio=2.11
+
+after fix torch, try test_audio.py again and it works without error.
+
 completed successfully.
 
