@@ -75,17 +75,20 @@ OMP: Hint This means that multiple copies of the OpenMP runtime have been linked
 Abort trap: 6
 
 to fix this problem:
-# Backup first
+
+Backup first:
 conda env export > tapa_before_pytorch_fix.yml
 pip freeze > tapa_before_pytorch_fix.txt
 
-# Remove pip PyTorch
+Remove pip PyTorch:
 pip uninstall torch
 
-# Replace it with the conda-forge stack
+Replace it with the conda-forge stack:
 conda install -c conda-forge pytorch=2.11 torchaudio=2.11
 
 after fix torch, try test_audio.py again and it works without error.
+
+Then, create a method to concatenate TextGrids into a log TextGrid file
 
 completed successfully.
 
